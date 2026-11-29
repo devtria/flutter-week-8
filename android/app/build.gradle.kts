@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.login_firebase"
+    namespace = "com.example.flutter_week_8"
     compileSdk = 37 // flutter_local_notifications membutuhkan SDK 37   // <-- DIUBAH
     ndkVersion = flutter.ndkVersion
 

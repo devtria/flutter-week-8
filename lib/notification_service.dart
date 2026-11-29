@@ -5,8 +5,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_assignment_8/firebase_options.dart';
-import 'package:flutter_assignment_8/notification_detail_screen.dart';
+import 'package:flutter_week_8/firebase_options.dart';
+import 'package:flutter_week_8/notification_detail_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -75,7 +75,8 @@ class NotificationService {
     if (!kIsWeb) {
       final launchDetails = await _localNotif.getNotificationAppLaunchDetails();
       final payload = launchDetails?.notificationResponse?.payload;
-      if ((launchDetails?.didNotificationLaunchApp ?? false) && payload != null) {
+      if ((launchDetails?.didNotificationLaunchApp ?? false) &&
+          payload != null) {
         _openDetail(jsonDecode(payload) as Map<String, dynamic>);
       }
     }
@@ -134,9 +135,7 @@ class NotificationService {
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
       navigatorKey.currentState?.push(
-        MaterialPageRoute(
-          builder: (_) => NotificationDetailScreen(data: data),
-        ),
+        MaterialPageRoute(builder: (_) => NotificationDetailScreen(data: data)),
       );
     }
 
