@@ -5,17 +5,38 @@ import 'package:flutter_week_8/firebase_options.dart';
 import 'package:flutter_week_8/notification_service.dart';
 import 'package:flutter_week_8/widgets/auth_wrapper.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> _initializeFirebaseSafely() async {
+  if (Firebase.apps.isNotEmpty) {
+    return;
+  }
 
-  if (Firebase.apps.isEmpty) {
+  try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') {
+      rethrow;
+    }
+  }
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await _initializeFirebaseSafely();
+
+  try {
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  } catch (e) {
+    debugPrint('Background message handler warning: $e');
   }
 
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  await NotificationService.init();
+  try {
+    await NotificationService.init();
+  } catch (e) {
+    debugPrint('NotificationService.init warning: $e');
+  }
 
   runApp(const MyApp());
 }
